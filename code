@@ -1,0 +1,191 @@
+/notes
+  └── logic-snippets.js
+  └── api-structure.md
+
+import React, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { createPageUrl } from '../utils';
+import { 
+  Languages, 
+  GraduationCap, 
+  Eye, 
+  Volume2, 
+  Keyboard,
+  Accessibility,
+  Sparkles
+} from 'lucide-react';
+
+export default function Landing() {
+  const navigate = useNavigate();
+
+  // Voice greeting for visually impaired users upon arrival
+  useEffect(() => {
+    const announceArrival = () => {
+      if ('speechSynthesis' in window) {
+        const msg = new SpeechSynthesisUtterance(
+          "Welcome to Sign Bridge. Use tab to navigate between Translator and Learning Academy."
+        );
+        window.speechSynthesis.speak(msg);
+      }
+    };
+    
+    // Announce after a brief delay to ensure user is ready
+    const timer = setTimeout(announceArrival, 500);
+    return () => clearTimeout(timer);
+  }, []);
+
+  const handleCardClick = (path) => {
+    navigate(createPageUrl(path));
+  };
+
+  const handleKeyDown = (e, path) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      handleCardClick(path);
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-black text-white">
+      {/* Skip to Content Link */}
+      <a 
+        href="#main-content" 
+        className="absolute top-[-100px] left-0 bg-blue-600 text-white px-4 py-2 z-50 focus:top-0 transition-all"
+      >
+        Skip to main content
+      </a>
+      
+      <main id="main-content" role="main" className="px-6 py-12 max-w-7xl mx-auto">
+        {/* Hero Section */}
+        <header className="text-center mb-16">
+          <div className="flex items-center justify-center gap-4 mb-6">
+            <Accessibility className="w-16 h-16 text-yellow-400" aria-hidden="true" />
+            <h1 className="text-6xl md:text-8xl font-extrabold text-yellow-400" tabIndex="0">
+              SignBridge
+            </h1>
+          </div>
+          <p className="text-2xl md:text-3xl text-gray-300 max-w-3xl mx-auto leading-relaxed" tabIndex="0">
+            Breaking barriers between sign, voice, and text. 
+            <br />
+            Accessible for everyone.
+          </p>
+        </header>
+
+        {/* Navigation Cards */}
+        <section className="grid md:grid-cols-2 gap-8 mb-16" aria-label="Main Navigation">
+          <div 
+            className="bg-gray-900 border-4 border-gray-700 rounded-3xl p-10 cursor-pointer transition-all duration-200 outline-none hover:border-blue-500 hover:bg-gray-800 hover:scale-105 focus:border-blue-500 focus:bg-gray-800 focus:scale-105"
+            onClick={() => handleCardClick('SignBridge')}
+            onKeyDown={(e) => handleKeyDown(e, 'SignBridge')}
+            role="button"
+            tabIndex="0"
+            aria-label="Enter Translation Dashboard. For real-time sign to text and voice to sign."
+          >
+            <div className="text-6xl mb-4" aria-hidden="true">
+              <Languages className="w-16 h-16 text-blue-400 mx-auto" />
+            </div>
+            <h2 className="text-3xl font-bold mb-4 text-white">Translator</h2>
+            <p className="text-lg text-gray-300 leading-relaxed">
+              Convert Sign to Speech or Voice to Sign in real-time.
+            </p>
+          </div>
+
+          <div 
+            className="bg-gray-900 border-4 border-gray-700 rounded-3xl p-10 cursor-pointer transition-all duration-200 outline-none hover:border-purple-500 hover:bg-gray-800 hover:scale-105 focus:border-purple-500 focus:bg-gray-800 focus:scale-105"
+            onClick={() => handleCardClick('SignLanguageLearning')}
+            onKeyDown={(e) => handleKeyDown(e, 'SignLanguageLearning')}
+            role="button"
+            tabIndex="0"
+            aria-label="Enter Learning Academy. Practice your signs with AI feedback."
+          >
+            <div className="text-6xl mb-4" aria-hidden="true">
+              <GraduationCap className="w-16 h-16 text-purple-400 mx-auto" />
+            </div>
+            <h2 className="text-3xl font-bold mb-4 text-white">Academy</h2>
+            <p className="text-lg text-gray-300 leading-relaxed">
+              Learn American Sign Language with interactive lessons.
+            </p>
+          </div>
+        </section>
+
+        {/* Built-In Assistance Section */}
+        <section className="mb-16" aria-labelledby="features-title">
+          <h2 id="features-title" className="text-4xl font-bold text-center mb-10 text-yellow-400">
+            Built-In Assistance
+          </h2>
+          <div className="grid md:grid-cols-3 gap-6">
+            <div 
+              className="border-l-4 border-yellow-400 bg-gray-900 p-6 rounded-lg"
+              tabIndex="0"
+            >
+              <Eye className="w-8 h-8 text-yellow-400 mb-3" aria-hidden="true" />
+              <p className="text-xl">
+                <span className="font-bold text-white">Visual:</span>
+                <span className="text-gray-300"> Screen-reader optimized and high contrast.</span>
+              </p>
+            </div>
+            <div 
+              className="border-l-4 border-yellow-400 bg-gray-900 p-6 rounded-lg"
+              tabIndex="0"
+            >
+              <Volume2 className="w-8 h-8 text-yellow-400 mb-3" aria-hidden="true" />
+              <p className="text-xl">
+                <span className="font-bold text-white">Hearing:</span>
+                <span className="text-gray-300"> Visual cues for all audio alerts.</span>
+              </p>
+            </div>
+            <div 
+              className="border-l-4 border-yellow-400 bg-gray-900 p-6 rounded-lg"
+              tabIndex="0"
+            >
+              <Keyboard className="w-8 h-8 text-yellow-400 mb-3" aria-hidden="true" />
+              <p className="text-xl">
+                <span className="font-bold text-white">Motor:</span>
+                <span className="text-gray-300"> Full keyboard navigation support.</span>
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Additional Features Showcase */}
+        <section className="bg-gradient-to-br from-blue-900/30 to-purple-900/30 border-2 border-blue-500/30 rounded-3xl p-10">
+          <div className="flex items-center gap-4 mb-6">
+            <Sparkles className="w-10 h-10 text-blue-400" aria-hidden="true" />
+            <h3 className="text-3xl font-bold text-white">What Makes Us Different</h3>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6 text-lg text-gray-300">
+            <div>
+              <p className="mb-4">
+                ✓ <span className="font-semibold text-white">AI-Powered Scene Description</span> for visually impaired users
+              </p>
+              <p className="mb-4">
+                ✓ <span className="font-semibold text-white">Voice Command Navigation</span> throughout the app
+              </p>
+              <p>
+                ✓ <span className="font-semibold text-white">Real-Time Transcription</span> with session history
+              </p>
+            </div>
+            <div>
+              <p className="mb-4">
+                ✓ <span className="font-semibold text-white">Interactive Learning Paths</span> with progress tracking
+              </p>
+              <p className="mb-4">
+                ✓ <span className="font-semibold text-white">Sign Analysis Feedback</span> using advanced AI
+              </p>
+              <p>
+                ✓ <span className="font-semibold text-white">WCAG 2.1 AA Compliant</span> design standards
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="mt-16 text-center text-gray-500" role="contentinfo">
+          <p className="text-lg">
+            SignBridge - Empowering Communication for All
+          </p>
+        </footer>
+      </main>
+    </div>
+  );
+}
